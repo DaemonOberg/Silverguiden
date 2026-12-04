@@ -1,0 +1,18 @@
+# Virtuella miljöer
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Miljövariabler & lokala inställningar
+.env
+
+# IDE & OS-filer
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
