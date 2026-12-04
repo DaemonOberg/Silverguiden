@@ -1,6 +1,4 @@
 
-
-
 VALORER = {
     "Penning": 1,
     "Fyrk": 6,
