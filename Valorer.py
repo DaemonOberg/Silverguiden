@@ -1,10 +1,10 @@
 
 VALORER = {
-    "Penning": 1,
-    "Fyrk": 6,
-    "Örtug": 8,
-    "Öre": 24,
-    "Ferding": 48,
-    "Mark": 192,
-    "Daler/Riksdaler": 768
+    "penning": 1,
+    "fyrk": 6,
+    "örtug": 8,
+    "öre": 24,
+    "ferding": 48,
+    "mark": 192,
+    "daler/riksdaler": 768
 }
