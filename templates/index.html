@@ -26,7 +26,7 @@
 
                         <div class="coin-card">
                             <label for="penning">Penning</label>
-                            <input type="number" id="penning" name="penning" min="0" value="{{ coins.get('penning', 0) }}">
+                            <input type="number" id="penning" name="penning" min="0" max="9999999999" value="{{ coins.get('penning', 0) }}">
                         </div>
 
                         <div class="coin-card">
@@ -55,6 +55,11 @@
                         </div>
 
                         <div class="coin-card">
+                            <label for="skilling">Skilling</label>
+                            <input type="number" id="skilling" name="skilling" min="0" max="9999999999" value="{{ coins.get('skilling', 0) }}">
+                        </div>
+
+                        <div class="coin-card">
                             <label for="daler/riksdaler">Daler/Riksdaler</label>
                             <input type="number" id="daler/riksdaler" name="daler/riksdaler" min="0" max="9999999999" value="{{ coins.get('daler/riksdaler', 0) }}">
                         </div>
@@ -71,6 +76,7 @@
                             <option value="öre">Öre</option>
                             <option value="ferding">Ferding</option>
                             <option value="mark">Mark</option>
+                            <option value="skilling">Skilling</option>
                             <option value="daler/riksdaler">Daler/Riksdaler</option>
                         </select>
                     

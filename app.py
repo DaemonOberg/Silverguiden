@@ -24,6 +24,7 @@ def index():
             "öre": int(request.form.get("öre") or 0),
             "ferding": int(request.form.get("ferding") or 0),
             "mark": int(request.form.get("mark") or 0),
+            "skilling": int(request.form.get("skilling") or 0),
             "daler/riksdaler": int(request.form.get("daler/riksdaler") or 0)
         }
         #limit the number of coins to a maximum of 9999999999 and a minimum of 0
