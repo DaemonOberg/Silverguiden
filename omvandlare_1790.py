@@ -1,4 +1,5 @@
-from valorer import VALORER_1790
+from Valorer import VALORER_1790
+
 
 def omvandla_1790_till_penningar(valor,antal,tabell=VALORER_1790):
     valor = valor.strip().lower()
