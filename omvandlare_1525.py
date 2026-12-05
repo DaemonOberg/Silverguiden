@@ -1,36 +1,60 @@
-from Valorer import VALORER
+# Import the coin conversion table
+from Valorer import VALORER_1525
 
-#behövde ändra denna funktion till att ta in dictionary som argument för omvandling till penning.
 
-def omvandla_till_penningar(coins, tabell=VALORER):
+# Convert multiple coin quantities from a dictionary into penningar
+def omvandla_till_penningar(coins, tabell=VALORER_1525):
 
+    # Initialize the total amount
     total = 0
 
+    # Iterate through each coin denomination and quantity
     for valor, antal in coins.items():
+
+        # Normalize the coin name
         valor = valor.strip().lower()
 
+        # Validate the coin denomination
         if valor not in tabell:
             raise ValueError(f"Ogiltig myntvalör: {valor}")
 
+        # Convert the coin quantity into penningar and add it to the total
         total += antal * tabell[valor]
-    
+
+    # Return the total amount in penningar
     return total
 
 
+# Convert an amount in penningar into the selected coin denomination
+def omvandla_fran_penningar(valor, antal, tabell=VALORER_1525):
 
-def omvandla_fran_penningar(valor, antal, tabell=VALORER):
+    # Normalize the coin name
     valor = valor.strip().lower()
+
+    # Check if the coin exists in the conversion table
     if valor in tabell:
+
+        # Convert from penningar and preserve decimal values
         return antal / tabell[valor]
     else:
         raise ValueError("Ogiltig valör")
 
+
+# Run conversion tests when executing this file directly
 if __name__ == "__main__":
-    print(omvandla_till_penningar("Mark", 2, VALORER))
+
+    # Test conversion to penningar
+    print(omvandla_till_penningar({"Mark": 2}))
+
+    # Test conversion from penningar
     print(omvandla_fran_penningar("Mark", 768))
     print(omvandla_fran_penningar("Daler/Riksdaler", 768))
     print(omvandla_fran_penningar("Öre", 768))
+
+    # Test conversion with a fractional result
     print(omvandla_fran_penningar("Mark", 96))
+
+    # Test the remaining coin denominations
     print(omvandla_fran_penningar("Penning", 768))
     print(omvandla_fran_penningar("Fyrk", 768))
     print(omvandla_fran_penningar("Örtug", 768))
