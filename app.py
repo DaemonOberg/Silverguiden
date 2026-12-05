@@ -1,12 +1,9 @@
-# Import Flask and the required web application tools
+
 from flask import Flask, render_template, request
 
-# Import conversion functions for the 1525 coin system
-from Valorer import VALORER_1525, VALORER_1790
 from omvandlare_1525 import omvandla_1525_fran_penningar, omvandla_1525_till_penningar
-
-# Import conversion functions for the 1790 coin system
 from omvandlare_1790 import omvandla_1790_fran_penningar, omvandla_1790_till_penningar
+from Valorer import VALORER_1525, VALORER_1790
 
 # Initialize the Flask application
 app = Flask(__name__)
