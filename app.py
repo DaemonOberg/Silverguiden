@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
-from omvandlare_1525 import (omvandla_till_penningar, omvandla_fran_penningar)
+
+from omvandlare_1525 import omvandla_fran_penningar, omvandla_till_penningar
 
 app = Flask(__name__)
 
