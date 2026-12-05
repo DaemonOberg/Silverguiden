@@ -118,6 +118,11 @@
                 <button type="submit">Convert</button>
 
             </form>
+            
+              <!-- Display an error message if the input is invalid -->
+            {% if error_message %}
+                <p class="error">{{ error_message }}</p>
+            {% endif %}
 
             <!-- Display the calculated result returned by Flask -->
             <div class="result">
