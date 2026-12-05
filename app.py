@@ -27,7 +27,7 @@ def index():
             "daler/riksdaler": int(request.form.get("daler/riksdaler") or 0)
         }
         #limit the number of coins to a maximum of 9999999999 and a minimum of 0
-        for valor, antal in coins.items():
+        for antal in coins.values():
             if antal < 0 or antal > 9999999999:
                 raise ValueError("Invalid coin quantity")
 
