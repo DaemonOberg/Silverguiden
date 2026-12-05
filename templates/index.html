@@ -14,58 +14,81 @@
     </header>
 
     <main>
-
         <div class="container">
 
             <h2>Swedish Coin Exchange</h2>
             <p class="subtitle">
-                Convert historical Swedish coins into Penning
+                Convert historical Swedish coins
             </p>
+                <form method="POST" action="{{ url_for('index') }}">
 
-            <div class="coin-grid">
+                    <div class="coin-grid">
 
-                <!-- type="number" is intended for numeric input, min="0" ensures that the user cannot enter negative values, and value="0" sets the default value to 0 but will be updated by python or javascript. -->
-                <div class="coin-card">
-                    <label for="penning">Penning</label>
-                    <input type="number" id="penning" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="penning">Penning</label>
+                            <input type="number" id="penning" name="penning" min="0" value="{{ coins.get('penning', 0) }}">
+                        </div>
 
-                <div class="coin-card">
-                    <label for="fyrk">Fyrk</label>
-                    <input type="number" id="fyrk" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="fyrk">Fyrk</label>
+                            <input type="number" id="fyrk" name="fyrk" min="0" value="{{ coins.get('fyrk', 0) }}">
+                        </div>
 
-                <div class="coin-card">
-                    <label for="ortug">Örtug</label>
-                    <input type="number" id="ortug" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="örtug">Örtug</label>
+                            <input type="number" id="örtug" name="örtug" min="0" value="{{ coins.get('örtug', 0) }}">
+                        </div>
 
-                <div class="coin-card">
-                    <label for="ore">Öre</label>
-                    <input type="number" id="ore" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="ore">Öre</label>
+                            <input type="number" id="öre" name="öre" min="0" value="{{ coins.get('öre', 0) }}">
+                        </div>
 
-                <div class="coin-card">
-                    <label for="ferding">Ferding</label>
-                    <input type="number" id="ferding" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="ferding">Ferding</label>
+                            <input type="number" id="ferding" name="ferding" min="0" value="{{ coins.get('ferding', 0) }}">
+                        </div>
 
-                <div class="coin-card">
-                    <label for="mark">Mark</label>
-                    <input type="number" id="mark" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="mark">Mark</label>
+                            <input type="number" id="mark" name="mark" min="0" value="{{ coins.get('mark', 0) }}">
+                        </div>
 
-                <div class="coin-card">
-                    <label for="riksdaler">Riksdaler</label>
-                    <input type="number" id="riksdaler" min="0" value="0">
-                </div>
+                        <div class="coin-card">
+                            <label for="daler/riksdaler">Daler/Riksdaler</label>
+                            <input type="number" id="daler/riksdaler" name="daler/riksdaler" min="0" value="{{ coins.get('daler/riksdaler', 0) }}">
+                        </div>
 
-            </div>
+                    </div>
 
-            <div class="result">
-                <h2>Total value</h2>
-                <h1 id="total">0 Penning</h1>
-            </div>
+                    <div class="conversion-selection">
+
+
+                        <select name="to_coin" id="to_coin">
+                            <option value="penning">Penning</option>
+                            <option value="fyrk">Fyrk</option>
+                            <option value="örtug">Örtug</option>
+                            <option value="öre">Öre</option>
+                            <option value="ferding">Ferding</option>
+                            <option value="mark">Mark</option>
+                            <option value="daler/riksdaler">Daler/Riksdaler</option>
+                        </select>
+                    
+                    </div>
+
+                    <button type="submit">Convert</button>
+
+                </form>
+
+                    <div class="result">
+                        <h2>Total value</h2>
+
+                        <h1>{{ result if result is not none else 0 }} 
+                            {{ selected_coin }}
+                        </h1>
+                    </div>
+
+                
 
         </div>
     </main>

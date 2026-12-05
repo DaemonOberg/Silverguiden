@@ -1,12 +1,20 @@
 from Valorer import VALORER
 
+#behövde ändra denna funktion till att kunna ta in flera valörer samtidigt för omvandling till penning.
 
-def omvandla_till_penningar(valor, antal, VALORER):
-    valor = valor.strip().lower()
+def omvandla_till_penningar(coins, tabell=VALORER):
 
-    if valor not in VALORER:
-        raise ValueError(f"OgilTig myntvalör: {valor}")
-    return antal * VALORER[valor]
+    total = 0
+
+    for valor, antal in coins.items():
+        valor = valor.strip().lower()
+
+        if valor not in tabell:
+            raise ValueError(f"Ogiltig myntvalör: {valor}")
+
+        total += antal * tabell[valor]
+    
+    return total
 
 
 
