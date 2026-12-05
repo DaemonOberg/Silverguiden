@@ -1,6 +1,6 @@
 from Valorer import VALORER
 
-#behövde ändra denna funktion till att kunna ta in flera valörer samtidigt för omvandling till penning.
+#behövde ändra denna funktion till att ta in dictionary som argument för omvandling till penning.
 
 def omvandla_till_penningar(coins, tabell=VALORER):
 

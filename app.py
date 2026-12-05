@@ -17,14 +17,18 @@ def index():
 
         # Get all coin values from index.html with request.form.get and default to 0 if not provided
         coins = {
-            "penning": int(request.form.get("penning", 0)),
-            "fyrk": int(request.form.get("fyrk", 0)),
-            "örtug": int(request.form.get("örtug", 0)),
-            "öre": int(request.form.get("öre", 0)),
-            "ferding": int(request.form.get("ferding", 0)),
-            "mark": int(request.form.get("mark", 0)),
-            "daler/riksdaler": int(request.form.get("daler/riksdaler", 0))
+            "penning": int(request.form.get("penning") or 0),
+            "fyrk": int(request.form.get("fyrk") or 0),
+            "örtug": int(request.form.get("örtug") or 0),
+            "öre": int(request.form.get("öre") or 0),
+            "ferding": int(request.form.get("ferding") or 0),
+            "mark": int(request.form.get("mark") or 0),
+            "daler/riksdaler": int(request.form.get("daler/riksdaler") or 0)
         }
+        #limit the number of coins to a maximum of 9999999999 and a minimum of 0
+        for valor, antal in coins.items():
+            if antal < 0 or antal > 9999999999:
+                raise ValueError("Invalid coin quantity")
 
         # Convert all entered coins into Penning
         total_penning = omvandla_till_penningar(coins)
