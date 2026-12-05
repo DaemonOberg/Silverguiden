@@ -2,7 +2,11 @@
 from flask import Flask, render_template, request
 
 # Import conversion functions for the 1525 coin system
-from omvandlare_1525 import omvandla_fran_penningar, omvandla_till_penningar
+from Valorer import VALORER_1525, VALORER_1790
+from omvandlare_1525 import omvandla_1525_fran_penningar, omvandla_1525_till_penningar
+
+# Import conversion functions for the 1790 coin system
+from omvandlare_1790 import omvandla_1790_fran_penningar, omvandla_1790_till_penningar
 
 # Initialize the Flask application
 app = Flask(__name__)
@@ -15,6 +19,7 @@ def index():
     # Initialize the default result and selected coin
     result = None
     selected_coin = "penning"
+    tabell = None
 
     # Process the form when the user submits a conversion request
     if request.method == "POST":
@@ -27,11 +32,13 @@ def index():
             "penning": int(request.form.get("penning") or 0),
             "fyrk": int(request.form.get("fyrk") or 0),
             "örtug": int(request.form.get("örtug") or 0),
-            "öre": int(request.form.get("öre") or 0),
+            "öre_1525": int(request.form.get("öre_1525") or 0),
             "ferding": int(request.form.get("ferding") or 0),
             "mark": int(request.form.get("mark") or 0),
+            "daler/riksdaler_1525": int(request.form.get("daler/riksdaler_1525") or 0),
             "skilling": int(request.form.get("skilling") or 0),
-            "daler/riksdaler": int(request.form.get("daler/riksdaler") or 0)
+            "öre_1790": int(request.form.get("öre_1790") or 0),
+            "daler/riksdaler_1790": int(request.form.get("daler/riksdaler_1790") or 0)
         }
 
         # Validate that all coin quantities are within the allowed range
@@ -39,14 +46,38 @@ def index():
             if antal < 0 or antal > 9999999999:
                 raise ValueError("Invalid coin quantity")
 
-        # Convert all entered coins into a total amount in penningar
-        total_penning = omvandla_till_penningar(coins)
+        # Convert all entered coins into a total amount in penningar, if any coin is a skilling, use the 1790 conversion, otherwise use the 1525 conversion
+        total_penning = 0
 
-        # Convert the total amount into the selected coin denomination
-        result = omvandla_fran_penningar(
-            selected_coin,
-            total_penning
-        )
+        # Convert coins in the 1525 system
+        total_penning += omvandla_1525_till_penningar(coins)
+
+        # Convert coins in the 1790 system
+        total_penning += omvandla_1790_till_penningar(coins)
+
+        # Select the appropriate conversion table
+        if selected_coin in VALORER_1525:
+            tabell = VALORER_1525
+
+            result = omvandla_1525_fran_penningar(
+                selected_coin,
+                total_penning,
+                tabell
+            )
+
+        elif selected_coin in VALORER_1790:
+            tabell = VALORER_1790
+
+            result = omvandla_1790_fran_penningar(
+                selected_coin,
+                total_penning,
+                tabell
+            )
+        else:
+            raise ValueError("Ogiltig myntvalör")
+
+
+        # Convert penningar into the selected denomination
 
     # Render the HTML template with the result and form values
     return render_template(

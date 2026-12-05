@@ -3,18 +3,18 @@ VALORER_1525 = {
     "penning": 1,
     "fyrk": 6,
     "örtug": 8,
-    "öre": 24,
+    "öre_1525": 24,
     "ferding": 48,
     "mark": 192,
-    "daler/riksdaler": 768
+    "daler/riksdaler_1525": 768
 }
 
 
 # Conversion table for the 1790 coin system, with values in penningar
 VALORER_1790 = {
     "skilling": 16,
-    "öre": 24,
-    "daler/riksdaler": 768
+    "öre_1790": 24,
+    "daler/riksdaler_1790": 768
 }
 
 

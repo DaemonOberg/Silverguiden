@@ -52,10 +52,16 @@
                         <input type="number" id="örtug" name="örtug" min="0" max="9999999999" value="{{ coins.get('örtug', 0) }}">
                     </div>
 
-                    <!-- Öre input -->
+                    <!-- Öre_1525 input -->
                     <div class="coin-card">
-                        <label for="ore">Öre</label>
-                        <input type="number" id="öre" name="öre" min="0" max="9999999999" value="{{ coins.get('öre', 0) }}">
+                        <label for="öre_1525">Öre (1525)</label>
+                        <input type="number" id="öre_1525" name="öre_1525" min="0" max="9999999999" value="{{ coins.get('öre_1525', 0) }}">
+                    </div>
+
+                    <!-- Öre_1790 input -->
+                    <div class="coin-card">
+                        <label for="öre_1790">Öre (1790)</label>
+                        <input type="number" id="öre_1790" name="öre_1790" min="0" max="9999999999" value="{{ coins.get('öre_1790', 0) }}">
                     </div>
 
                     <!-- Ferding input -->
@@ -69,16 +75,23 @@
                         <label for="mark">Mark</label>
                         <input type="number" id="mark" name="mark" min="0" max="9999999999" value="{{ coins.get('mark', 0) }}">
                     </div>
+                    
                     <!-- Skilling input -->
                         <div class="coin-card">
                             <label for="skilling">Skilling</label>
                             <input type="number" id="skilling" name="skilling" min="0" max="9999999999" value="{{ coins.get('skilling', 0) }}">
                         </div>
 
-                    <!-- Daler/Riksdaler input -->
+                    <!-- Daler/Riksdaler_1525 input -->
                     <div class="coin-card">
-                        <label for="daler/riksdaler">Daler/Riksdaler</label>
-                        <input type="number" id="daler/riksdaler" name="daler/riksdaler" min="0" max="9999999999" value="{{ coins.get('daler/riksdaler', 0) }}">
+                        <label for="daler/riksdaler_1525">Daler/Riksdaler (1525)</label>
+                        <input type="number" id="daler/riksdaler_1525" name="daler/riksdaler_1525" min="0" max="9999999999" value="{{ coins.get('daler/riksdaler_1525', 0) }}">
+                    </div>
+
+                    <!-- Daler/Riksdaler_1790 input -->
+                    <div class="coin-card">
+                        <label for="daler/riksdaler_1790">Daler/Riksdaler (1790)</label>
+                        <input type="number" id="daler/riksdaler_1790" name="daler/riksdaler_1790" min="0" max="9999999999" value="{{ coins.get('daler/riksdaler_1790', 0) }}">
                     </div>
 
                 </div>
@@ -90,11 +103,13 @@
                         <option value="penning">Penning</option>
                         <option value="fyrk">Fyrk</option>
                         <option value="örtug">Örtug</option>
-                        <option value="öre">Öre</option>
+                        <option value="öre_1525">Öre (1525)</option>
+                        <option value="öre_1790">Öre (1790)</option>
                         <option value="ferding">Ferding</option>
                         <option value="mark">Mark</option>
                         <option value="skilling">Skilling</option>
-                        <option value="daler/riksdaler">Daler/Riksdaler</option>
+                        <option value="daler/riksdaler_1525">Daler/Riksdaler (1525)</option>
+                        <option value="daler/riksdaler_1790">Daler/Riksdaler (1790)</option>
                     </select>
 
                 </div>
