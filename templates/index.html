@@ -1,100 +1,118 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
+    <!-- Set character encoding and responsive viewport -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silverguiden</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
+    <!-- Set the page title -->
+    <title>Silverguiden</title>
+
+    <!-- Load the external CSS stylesheet using Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
+    <!-- Page header -->
     <header>
         <h1>Välkommen till Silverguiden</h1>
     </header>
 
+    <!-- Main page content -->
     <main>
         <div class="container">
 
+            <!-- Coin converter heading and description -->
             <h2>Swedish Coin Exchange</h2>
             <p class="subtitle">
                 Convert historical Swedish coins
             </p>
-                <form method="POST" action="{{ url_for('index') }}">
 
-                    <div class="coin-grid">
+            <!-- Submit coin amounts to the Flask index route -->
+            <form method="POST" action="{{ url_for('index') }}">
 
-                        <div class="coin-card">
-                            <label for="penning">Penning</label>
-                            <input type="number" id="penning" name="penning" min="0" max="9999999999" value="{{ coins.get('penning', 0) }}">
-                        </div>
+                <!-- Grid containing all coin input fields -->
+                <div class="coin-grid">
 
-                        <div class="coin-card">
-                            <label for="fyrk">Fyrk</label>
-                            <input type="number" id="fyrk" name="fyrk" min="0" max="9999999999" value="{{ coins.get('fyrk', 0) }}">
-                        </div>
+                    <!-- Penning input -->
+                    <div class="coin-card">
+                        <label for="penning">Penning</label>
+                        <input type="number" id="penning" name="penning" min="0" max="9999999999" value="{{ coins.get('penning', 0) }}">
+                    </div>
 
-                        <div class="coin-card">
-                            <label for="örtug">Örtug</label>
-                            <input type="number" id="örtug" name="örtug" min="0" max="9999999999" value="{{ coins.get('örtug', 0) }}">
-                        </div>
+                    <!-- Fyrk input -->
+                    <div class="coin-card">
+                        <label for="fyrk">Fyrk</label>
+                        <input type="number" id="fyrk" name="fyrk" min="0" max="9999999999" value="{{ coins.get('fyrk', 0) }}">
+                    </div>
 
-                        <div class="coin-card">
-                            <label for="ore">Öre</label>
-                            <input type="number" id="öre" name="öre" min="0" max="9999999999" value="{{ coins.get('öre', 0) }}">
-                        </div>
+                    <!-- Örtug input -->
+                    <div class="coin-card">
+                        <label for="örtug">Örtug</label>
+                        <input type="number" id="örtug" name="örtug" min="0" max="9999999999" value="{{ coins.get('örtug', 0) }}">
+                    </div>
 
-                        <div class="coin-card">
-                            <label for="ferding">Ferding</label>
-                            <input type="number" id="ferding" name="ferding" min="0" max="9999999999" value="{{ coins.get('ferding', 0) }}">
-                        </div>
+                    <!-- Öre input -->
+                    <div class="coin-card">
+                        <label for="ore">Öre</label>
+                        <input type="number" id="öre" name="öre" min="0" max="9999999999" value="{{ coins.get('öre', 0) }}">
+                    </div>
 
-                        <div class="coin-card">
-                            <label for="mark">Mark</label>
-                            <input type="number" id="mark" name="mark" min="0" max="9999999999" value="{{ coins.get('mark', 0) }}">
-                        </div>
+                    <!-- Ferding input -->
+                    <div class="coin-card">
+                        <label for="ferding">Ferding</label>
+                        <input type="number" id="ferding" name="ferding" min="0" max="9999999999" value="{{ coins.get('ferding', 0) }}">
+                    </div>
 
+                    <!-- Mark input -->
+                    <div class="coin-card">
+                        <label for="mark">Mark</label>
+                        <input type="number" id="mark" name="mark" min="0" max="9999999999" value="{{ coins.get('mark', 0) }}">
+                    </div>
+                    <!-- Skilling input -->
                         <div class="coin-card">
                             <label for="skilling">Skilling</label>
                             <input type="number" id="skilling" name="skilling" min="0" max="9999999999" value="{{ coins.get('skilling', 0) }}">
                         </div>
 
-                        <div class="coin-card">
-                            <label for="daler/riksdaler">Daler/Riksdaler</label>
-                            <input type="number" id="daler/riksdaler" name="daler/riksdaler" min="0" max="9999999999" value="{{ coins.get('daler/riksdaler', 0) }}">
-                        </div>
-
+                    <!-- Daler/Riksdaler input -->
+                    <div class="coin-card">
+                        <label for="daler/riksdaler">Daler/Riksdaler</label>
+                        <input type="number" id="daler/riksdaler" name="daler/riksdaler" min="0" max="9999999999" value="{{ coins.get('daler/riksdaler', 0) }}">
                     </div>
 
-                    <div class="conversion-selection">
+                </div>
 
+                <!-- Select the target coin denomination -->
+                <div class="conversion-selection">
 
-                        <select name="to_coin" id="to_coin">
-                            <option value="penning">Penning</option>
-                            <option value="fyrk">Fyrk</option>
-                            <option value="örtug">Örtug</option>
-                            <option value="öre">Öre</option>
-                            <option value="ferding">Ferding</option>
-                            <option value="mark">Mark</option>
-                            <option value="skilling">Skilling</option>
-                            <option value="daler/riksdaler">Daler/Riksdaler</option>
-                        </select>
-                    
-                    </div>
+                    <select name="to_coin" id="to_coin">
+                        <option value="penning">Penning</option>
+                        <option value="fyrk">Fyrk</option>
+                        <option value="örtug">Örtug</option>
+                        <option value="öre">Öre</option>
+                        <option value="ferding">Ferding</option>
+                        <option value="mark">Mark</option>
+                        <option value="skilling">Skilling</option>
+                        <option value="daler/riksdaler">Daler/Riksdaler</option>
+                    </select>
 
-                    <button type="submit">Convert</button>
+                </div>
 
-                </form>
+                <!-- Submit the form to perform the conversion -->
+                <button type="submit">Convert</button>
 
-                    <div class="result">
-                        <h2>Total value</h2>
+            </form>
 
-                        <h1>{{ result if result is not none else 0 }} 
-                            {{ selected_coin }}
-                        </h1>
-                    </div>
+            <!-- Display the calculated result returned by Flask -->
+            <div class="result">
+                <h2>Total value</h2>
 
-                
+                <!-- Display zero if no calculation has been performed -->
+                <h1>{{ result if result is not none else 0 }}
+                    {{ selected_coin }}
+                </h1>
+            </div>
 
         </div>
     </main>
