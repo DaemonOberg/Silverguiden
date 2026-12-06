@@ -29,9 +29,10 @@
             </p>
 
             <!-- Submit coin amounts to the Flask index route -->
-            <form method="POST" action="{{ url_for('index') }}">
+            <form method="POST" action="{{ url_for('index') }}#result">
 
-                <!-- Grid containing all coin input fields -->
+                <!-- Step 1: Coins to convert from -->
+                <h3 class="section-label">Enter coins to convert from</h3>
                 <div class="coin-grid">
 
                     <!-- Penning input -->
@@ -98,18 +99,18 @@
 
                 <!-- Select the target coin denomination -->
                 <div class="conversion-selection">
-
+                    <label for="to_coin">Convert to:</label>
                     <select name="to_coin" id="to_coin">
-                        <option value="penning">Penning (1525)</option>
-                        <option value="fyrk">Fyrk (1525)</option>
-                        <option value="örtug">Örtug (1525)</option>
-                        <option value="öre_1525">Öre (1525)</option>
-                        <option value="öre_1790">Öre (1790)</option>
-                        <option value="ferding">Ferding (1525)</option>
-                        <option value="mark">Mark (1525)</option>
-                        <option value="skilling">Skilling (1790)</option>
-                        <option value="daler/riksdaler_1525">Daler/Riksdaler (1525)</option>
-                        <option value="daler/riksdaler_1790">Daler/Riksdaler (1790)</option>
+                        <option value="penning" {% if selected_coin == 'penning' %}selected{% endif %}>Penning (1525)</option>
+                        <option value="fyrk" {% if selected_coin == 'fyrk' %}selected{% endif %}>Fyrk (1525)</option>
+                        <option value="örtug" {% if selected_coin == 'örtug' %}selected{% endif %}>Örtug (1525)</option>
+                        <option value="öre_1525" {% if selected_coin == 'öre_1525' %}selected{% endif %}>Öre (1525)</option>
+                        <option value="öre_1790" {% if selected_coin == 'öre_1790' %}selected{% endif %}>Öre (1790)</option>
+                        <option value="ferding" {% if selected_coin == 'ferding' %}selected{% endif %}>Ferding (1525)</option>
+                        <option value="mark" {% if selected_coin == 'mark' %}selected{% endif %}>Mark (1525)</option>
+                        <option value="skilling" {% if selected_coin == 'skilling' %}selected{% endif %}>Skilling (1790)</option>
+                        <option value="daler/riksdaler_1525" {% if selected_coin == 'daler/riksdaler_1525' %}selected{% endif %}>Daler/Riksdaler (1525)</option>
+                        <option value="daler/riksdaler_1790" {% if selected_coin == 'daler/riksdaler_1790' %}selected{% endif %}>Daler/Riksdaler (1790)</option>
                     </select>
 
                 </div>
@@ -125,20 +126,35 @@
             {% endif %}
 
             <!-- Display the calculated result returned by Flask -->
-            <div class="result">
+            <div class="result" id="result">
                 <h2>Total value</h2>
 
-                <!-- Display zero if no calculation has been performed -->
-                <h1>{{ result if result is not none else 0 }}
-                    {{ selected_coin }}
+                <!-- Display the rounded result, or 0 if no calculation has been performed -->
+                <h1>{{ result|round(2) if result is not none else 0 }}
+                    {{ selected_coin_label }}
                 </h1>
-            </div>
             
-            <div class="result">
-                <h2>Total pure silver</h2>
-                <h1>
-                    {{ silver_result if silver_result is not none else 0 }} gram
-                </h1>
+                <!-- Display total pure silver weight in grams -->
+                <div class="silver-summary">
+                    <h3>Total pure silver</h3>
+                    <p class="silver-total">
+                        <strong>{{ "%.2f"|format(silver_result) if silver_result is not none else "0.00" }} g</strong>
+                    </p>
+                </div>
+                <!-- Display silver weight for each entered coin denomination -->
+                {% if silver_per_coin %}
+                    <div class="silver-breakdown">
+                        <h4>Silver weight per coin</h4>
+                        <ul>
+                            {% for coin_name, weight in silver_per_coin.items() %}
+                                <li>
+                                    <span>{{ coin_name }}:</span>
+                                    <strong>{{ "%.2f"|format(weight) }} g</strong>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </main>

@@ -109,3 +109,85 @@ h1, .subtitle {
         grid-template-columns: 1fr;
     }
 }
+
+/* Add spacing below the section heading */
+.section-label {
+    margin-bottom: 12px;
+}
+
+/* Add spacing around the target coin selector */
+.conversion-selection {
+    margin: 20px 0 12px;
+}
+
+/* Style the target coin label */
+.conversion-selection label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Style the silver weight summary section */
+.silver-summary {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+}
+
+/* Style the total silver weight text */
+.silver-total {
+    font-size: 1.4rem;
+    margin: 8px 0;
+}
+
+/* Remove default list styling for the silver breakdown */
+.silver-breakdown ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+/* Align coin names and silver weights in rows */
+.silver-breakdown li {
+    display: flex;
+    justify-content: space-between;
+    max-width: 280px;
+    margin: 4px auto;
+}
+
+/* Style the target coin dropdown to match the dark theme */
+.conversion-selection select {
+    background-color: #262626;
+    color: #f0f0f0;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    min-width: 220px;
+    cursor: pointer;
+}
+
+/* Highlight the dropdown when focused */
+.conversion-selection select:focus {
+    outline: none;
+    border-color: #c0c0c0;
+}
+
+/* Style the submit button */
+button[type="submit"] {
+    background-color: #d9d9d9;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+/* Lighten the submit button on hover */
+button[type="submit"]:hover {
+    background-color: #ffffff;
+}

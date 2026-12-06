@@ -10,11 +10,25 @@ from omvandlare_1790 import omvandla_1790_fran_penningar, omvandla_1790_till_pen
 # Import the coin conversion tables
 from Valorer import VALORER_1525, VALORER_1790
 
-from silvervikt import berakna_total_silvervikt
+# Import silver weight calculation functions
+from silvervikt import berakna_total_silvervikt, berakna_silvervikt
 
 # Initialize the Flask application
 app = Flask(__name__)
 
+# Display names for the coin denominations in the UI
+COIN_LABELS = {
+    "penning": "Penning (1525)",
+    "fyrk": "Fyrk (1525)",
+    "örtug": "Örtug (1525)",
+    "öre_1525": "Öre (1525)",
+    "öre_1790": "Öre (1790)",
+    "ferding": "Ferding (1525)",
+    "mark": "Mark (1525)",
+    "skilling": "Skilling (1790)",
+    "daler/riksdaler_1525": "Daler/Riksdaler (1525)",
+    "daler/riksdaler_1790": "Daler/Riksdaler (1790)"
+}
 
 # Define the main route and allow GET and POST requests
 @app.route("/", methods=["GET", "POST"])
@@ -23,6 +37,7 @@ def index():
     # Initialize the default result and selected coin
     result = None
     silver_result = None
+    silver_per_coin = {}
     selected_coin = "penning"
     tabell = None
     coins = {}
@@ -63,6 +78,13 @@ def index():
 
             # Calculate the total amount of pure silver in grams
             silver_result = berakna_total_silvervikt(coins)
+
+            # Calculate the silver weight for each entered coin denomination
+            for valor, antal in coins.items():
+                if antal > 0:
+                    vikt = berakna_silvervikt(valor, antal)
+                    label = COIN_LABELS.get(valor, valor)
+                    silver_per_coin[label] = round(vikt, 2)
 
             # Initialize the combined total in penningar
             total_penning = 0
@@ -106,9 +128,11 @@ def index():
         "index.html",
         result=result,
         selected_coin=selected_coin,
+        selected_coin_label=COIN_LABELS.get(selected_coin, selected_coin),
         coins=coins if request.method == "POST" else {},
         error_message=error_message,
-        silver_result=silver_result
+        silver_result=silver_result,
+        silver_per_coin=silver_per_coin
     )
 
 
