@@ -10,6 +10,8 @@ from omvandlare_1790 import omvandla_1790_fran_penningar, omvandla_1790_till_pen
 # Import the coin conversion tables
 from Valorer import VALORER_1525, VALORER_1790
 
+from silvervikt import berakna_total_silvervikt
+
 # Initialize the Flask application
 app = Flask(__name__)
 
@@ -20,6 +22,7 @@ def index():
 
     # Initialize the default result and selected coin
     result = None
+    silver_result = None
     selected_coin = "penning"
     tabell = None
     coins = {}
@@ -57,6 +60,9 @@ def index():
             # Validate the selected target coin denomination
             if selected_coin not in VALORER_1525 and selected_coin not in VALORER_1790:
                 raise ValueError("Invalid coin denomination.")
+
+            # Calculate the total amount of pure silver in grams
+            silver_result = berakna_total_silvervikt(coins)
 
             # Initialize the combined total in penningar
             total_penning = 0
@@ -101,7 +107,8 @@ def index():
         result=result,
         selected_coin=selected_coin,
         coins=coins if request.method == "POST" else {},
-        error_message=error_message
+        error_message=error_message,
+        silver_result=silver_result
     )
 
 

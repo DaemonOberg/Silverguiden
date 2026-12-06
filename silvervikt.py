@@ -1,41 +1,50 @@
 
-
-# --- Temp version to be replaced by #19
 from silverdata import SILVER_1525, SILVER_1790
 
+# Combine the silver content tables from both coin systems
 SILVER_ALLA = {**SILVER_1525, **SILVER_1790}
 
 
+# Calculate the silver weight in grams for a given coin
 def berakna_silvervikt(valor, antal=1):
-    # Returns the silver weight in grams for a given quantity
-    return SILVER_ALLA[valor] * antal
+
+    # Get the silver content for the selected coin
+    silver_per_mynt = SILVER_ALLA[valor]
+
+    # Calculate the total silver weight
+    silver_totalt = silver_per_mynt * antal
+
+    return silver_totalt
 
 
 # Calculate the total amount of pure silver in grams for multiple coins
 def berakna_total_silvervikt(coins):
 
-    # Initialize the total
-    total = 0.0
+    # Initialize the total silver weight
+    total_silver = 0.0
 
-    # Loops through each coin denomination and quantity
-    for valor, antal in coins.items():
+    # Go through each coin denomination
+    for valor in coins:
 
         # Normalize the coin name
-        valor = valor.strip().lower()
+        namn = valor.strip().lower()
 
-        # Checks so the amount is not negative
+        # Get the quantity of the selected coin
+        antal = coins[valor]
+
+        # Check that the amount is not negative
         if antal < 0:
             raise ValueError("Antal kan inte vara negativt")
 
-        # Skips denominations with no coins or that do not exist
-        if antal == 0 or valor not in SILVER_ALLA:
-            continue
+        # Check if the coin exists and has a quantity above zero
+        if namn in SILVER_ALLA and antal > 0:
 
-        # Reuses silver weight function and adds it to the total
-        total += berakna_silvervikt(valor, antal)
+            # Calculate the silver weight and add it to the total
+            silver = berakna_silvervikt(namn, antal)
+            total_silver += silver
 
-    # Return the total silver weight in grams
-    return round(total, 2)
+    # Return the total silver weight rounded to two decimals
+    return round(total_silver, 2)
 
 
 # Run silver weight tests when executing this file directly
@@ -52,3 +61,4 @@ if __name__ == "__main__":
 
     # Test an empty input (expected: 0.0)
     print(berakna_total_silvervikt({}))
+

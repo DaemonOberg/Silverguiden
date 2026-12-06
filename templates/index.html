@@ -133,7 +133,13 @@
                     {{ selected_coin }}
                 </h1>
             </div>
-
+            
+            <div class="result">
+                <h2>Total pure silver</h2>
+                <h1>
+                    {{ silver_result if silver_result is not none else 0 }} gram
+                </h1>
+            </div>
         </div>
     </main>
 </body>
