@@ -5,7 +5,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from silvervikt import berakna_total_silvervikt
 
 # Import input validation functions
-from validering import validera_silverpris, validera_mynt
+from validering import validera_mynt, validera_silverpris
+
 
 # Calculate the metal value in SEK
 def berakna_metallvarde(coins, silverpris_per_gram):
