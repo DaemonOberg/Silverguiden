@@ -133,7 +133,25 @@
                 <h1>{{ result|round(2) if result is not none else 0 }}
                     {{ selected_coin_label }}
                 </h1>
-            
+                <div class="value-comparison">
+                     <h3>Coin value comparison</h3>
+
+                     <p>
+                        Metal value:
+                        <strong>{{ metallvarde }} kr</strong>
+                     </p>
+
+                     <p>
+                        Collectible value:
+                        <strong>{{ samlarvarde }} kr</strong>
+                     </p>
+
+                     <p>
+                        Historical age premium:
+                        <strong>{{ alderstillagg }} kr</strong>
+                     </p>
+                </div>
+                
                 <!-- Display total pure silver weight in grams -->
                 <div class="silver-summary">
                     <h3>Total pure silver</h3>

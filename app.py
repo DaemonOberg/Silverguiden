@@ -16,6 +16,9 @@ from silvervikt import berakna_silvervikt, berakna_total_silvervikt
 # Import the coin conversion tables
 from Valorer import VALORER_1525, VALORER_1790
 
+# Import coin value comparison function
+from vardejamforelse import jamfor_myntvarde
+
 # Initialize the Flask application
 app = Flask(__name__)
 
@@ -40,6 +43,9 @@ def index():
     # Initialize the default result and selected coin
     result = None
     silver_result = None
+    metallvarde = None
+    samlarvarde = None
+    alderstillagg = None
     silver_per_coin = {}
     selected_coin = "penning"
     tabell = None
@@ -104,6 +110,11 @@ def index():
 
             # Calculate the total amount of pure silver in grams
             silver_result = berakna_total_silvervikt(coins)
+            jamforelse = jamfor_myntvarde(coins, 16.86)
+
+            metallvarde = jamforelse["metallvarde"]
+            samlarvarde = jamforelse["samlarvarde"]
+            alderstillagg = jamforelse["alderspaslag"]
 
             # Calculate the silver weight for each entered coin denomination to the third decimal. 
             # Added functionality to round up if the third decimal is 5 or higher, instead of rounding down.
@@ -159,7 +170,10 @@ def index():
         coins=coins if request.method == "POST" else {},
         error_message=error_message,
         silver_result=silver_result,
-        silver_per_coin=silver_per_coin
+        silver_per_coin=silver_per_coin,
+        metallvarde=metallvarde,
+        samlarvarde=samlarvarde,
+        alderstillagg=alderstillagg
     )
 
 
