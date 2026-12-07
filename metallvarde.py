@@ -4,9 +4,15 @@ from decimal import ROUND_HALF_UP, Decimal
 # Import the total silver weight calculation function
 from silvervikt import berakna_total_silvervikt
 
+# Import input validation functions
+from validering import validera_silverpris, validera_mynt
 
 # Calculate the metal value in SEK
 def berakna_metallvarde(coins, silverpris_per_gram):
+
+    # Validate the input before calculating
+    validera_mynt(coins)
+    silverpris_per_gram = validera_silverpris(silverpris_per_gram)
 
     # Calculate the total silver weight in grams
     total_silver = berakna_total_silvervikt(coins)
