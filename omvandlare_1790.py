@@ -50,9 +50,9 @@ def omvandla_1790_fran_penningar(selected_coin, total_penning, tabell=VALORER_17
 if __name__ == "__main__":
 
     # Test conversion to penningar
-    print(omvandla_1790_till_penningar("skilling", 24))
-    print(omvandla_1790_till_penningar("öre_1790", 16))
-    print(omvandla_1790_till_penningar("daler/riksdaler_1790", 1))
+    print(omvandla_1790_till_penningar({"skilling": 24}))
+    print(omvandla_1790_till_penningar({"öre_1790": 16}))
+    print(omvandla_1790_till_penningar({"daler/riksdaler_1790": 1}))
 
     # Test conversion from penningar
     print(omvandla_1790_fran_penningar("skilling", 384))
