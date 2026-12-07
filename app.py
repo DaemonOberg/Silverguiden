@@ -1,3 +1,6 @@
+# Import decimal rounding tools for rounding half up
+from decimal import ROUND_HALF_UP, Decimal
+
 # Import Flask and the required web application tools
 from flask import Flask, render_template, request
 
@@ -7,14 +10,11 @@ from omvandlare_1525 import omvandla_1525_fran_penningar, omvandla_1525_till_pen
 # Import conversion functions for the 1790 coin system
 from omvandlare_1790 import omvandla_1790_fran_penningar, omvandla_1790_till_penningar
 
+# Import silver weight calculation functions
+from silvervikt import berakna_silvervikt, berakna_total_silvervikt
+
 # Import the coin conversion tables
 from Valorer import VALORER_1525, VALORER_1790
-
-# Import silver weight calculation functions
-from silvervikt import berakna_total_silvervikt, berakna_silvervikt
-
-#import a function to use in rounding decimals. we want a 5 in decimal to round up, not down.
-from decimal import Decimal, ROUND_HALF_UP
 
 # Initialize the Flask application
 app = Flask(__name__)

@@ -47,8 +47,8 @@ if __name__ == "__main__":
 
     # Test conversion from penningar
     print(omvandla_1525_fran_penningar("Mark", 768))
-    print(omvandla_1525_fran_penningar("Daler/Riksdaler", 768))
-    print(omvandla_1525_fran_penningar("Öre", 768))
+    print(omvandla_1525_fran_penningar("Daler/Riksdaler_1525", 768))
+    print(omvandla_1525_fran_penningar("Öre_1525", 768))
 
     # Test conversion with a fractional result
     print(omvandla_1525_fran_penningar("Mark", 96))
