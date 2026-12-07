@@ -43,8 +43,8 @@ def berakna_total_silvervikt(coins):
             silver = berakna_silvervikt(namn, antal)
             total_silver += silver
 
-    # Return the total silver weight rounded to two decimals
-    return round(total_silver, 2)
+    # Return the total silver weight rounded to three decimals
+    return round(total_silver, 3)
 
 
 # Run silver weight tests when executing this file directly

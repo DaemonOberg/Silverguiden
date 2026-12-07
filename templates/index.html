@@ -138,7 +138,7 @@
                 <div class="silver-summary">
                     <h3>Total pure silver</h3>
                     <p class="silver-total">
-                        <strong>{{ "%.2f"|format(silver_result) if silver_result is not none else "0.00" }} g</strong>
+                        <strong>{{ "%.3f"|format(silver_result) if silver_result is not none else "0.00" }} g</strong>
                     </p>
                 </div>
                 <!-- Display silver weight for each entered coin denomination -->
@@ -149,7 +149,7 @@
                             {% for coin_name, weight in silver_per_coin.items() %}
                                 <li>
                                     <span>{{ coin_name }}:</span>
-                                    <strong>{{ "%.2f"|format(weight) }} g</strong>
+                                    <strong>{{ "%.3f"|format(weight) }} g</strong>
                                 </li>
                             {% endfor %}
                         </ul>

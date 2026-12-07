@@ -13,6 +13,9 @@ from Valorer import VALORER_1525, VALORER_1790
 # Import silver weight calculation functions
 from silvervikt import berakna_total_silvervikt, berakna_silvervikt
 
+#import a function to use in rounding decimals. we want a 5 in decimal to round up, not down.
+from decimal import Decimal, ROUND_HALF_UP
+
 # Initialize the Flask application
 app = Flask(__name__)
 
@@ -46,11 +49,34 @@ def index():
     # Process the form when the user submits a conversion request
     if request.method == "POST":
 
-        # Get the selected target coin from the form
-        selected_coin = request.form.get("to_coin", "penning")
-
         # Get all coin quantities and default missing or empty values to 0
         try:
+            #security : Define the allowed form fields to prevent unexpected input from malicious users,
+            #only accepts the expected coin denominations and the target coin selection listed.
+            #test html with development tools to ensure hacking attempts are not possible.
+            accepted_requests = {
+            "penning",
+            "fyrk",
+            "örtug",
+            "öre_1525",
+            "ferding",
+            "mark",
+            "daler/riksdaler_1525",
+            "skilling",
+            "öre_1790",
+            "daler/riksdaler_1790",
+            "to_coin"
+            }
+
+            # Check for unexpected submitted fields
+            unexpected_fields = set(request.form.keys()) - accepted_requests
+
+            if unexpected_fields:
+                raise ValueError("Unexpected form field submitted.")
+            
+            # Get the selected target coin from the form
+            selected_coin = request.form.get("to_coin", "penning")
+            
             coins = {
                 "penning": int(request.form.get("penning") or 0),
                 "fyrk": int(request.form.get("fyrk") or 0),
@@ -79,12 +105,13 @@ def index():
             # Calculate the total amount of pure silver in grams
             silver_result = berakna_total_silvervikt(coins)
 
-            # Calculate the silver weight for each entered coin denomination
+            # Calculate the silver weight for each entered coin denomination to the third decimal. 
+            # Added functionality to round up if the third decimal is 5 or higher, instead of rounding down.
             for valor, antal in coins.items():
                 if antal > 0:
                     vikt = berakna_silvervikt(valor, antal)
                     label = COIN_LABELS.get(valor, valor)
-                    silver_per_coin[label] = round(vikt, 2)
+                    silver_per_coin[label] = Decimal(str(vikt)).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)
 
             # Initialize the combined total in penningar
             total_penning = 0
