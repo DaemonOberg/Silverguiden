@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <!-- Set character encoding and responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Set the page title -->
+    <title>Resultat - Silverguiden</title>
+
+    <!-- Load the external CSS stylesheet using Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Page header -->
+    <header>
+        <h1>Silverguiden</h1>
+    </header>
+
+    <!-- Main result content -->
+    <main>
+        <div class="container">
+            <h2>Valuation Summary</h2>
+
+            <!-- Display total collectible value, metal value, and age bonus in SEK -->
+            <div class="result">
+                <h3>Total collectible value</h3>
+                <h1>{{ "%.2f"|format(samlarvarde) if samlarvarde is not none else "0.00" }} kr</h1>
+
+                <div class="value-breakdown">
+                    <div class="value-row">
+                        <span>Metal value:</span>
+                        <strong>{{ "%.2f"|format(metallvarde) if metallvarde is not none else "0.00" }} kr</strong>
+                    </div>
+                    <div class="value-row">
+                        <span>Age bonus:</span>
+                        <strong>{{ "%.2f"|format(alderstillagg) if alderstillagg is not none else "0.00" }} kr</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Display coin conversion and silver weight side by side -->
+            <div class="coin-grid">
+                <div class="coin-card">
+                    <h3>Converted value</h3>
+                    <p class="silver-total">
+                        <strong>{{ result|round(2) if result is not none else 0 }} {{ selected_coin_label }}</strong>
+                    </p>
+                </div>
+
+                <div class="coin-card">
+                    <h3>Total pure silver</h3>
+                    <p class="silver-total">
+                        <strong>{{ "%.3f"|format(silver_result) if silver_result is not none else "0.000" }} g</strong>
+                    </p>
+
+                    <!-- Display silver weight for each entered coin denomination -->
+                    {% if silver_per_coin %}
+                        <div class="silver-breakdown">
+                            <ul>
+                                {% for coin_name, weight in silver_per_coin.items() %}
+                                    <li>
+                                        <span>{{ coin_name }}:</span>
+                                        <strong>{{ "%.3f"|format(weight) }} g</strong>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Navigate back to start a new calculation -->
+            <div class="back-action">
+                <a href="{{ url_for('index') }}" class="back-btn">New Calculation</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
