@@ -29,7 +29,7 @@
             </p>
 
             <!-- Submit coin amounts to the Flask index route -->
-            <form method="POST" action="{{ url_for('index') }}#result">
+            <form method="POST" action="{{ url_for('result_page') }}">
 
                 <!-- Step 1: Coins to convert from -->
                 <h3 class="section-label">Enter coins to convert from</h3>
@@ -124,56 +124,6 @@
             {% if error_message %}
                 <p class="error">{{ error_message }}</p>
             {% endif %}
-
-            <!-- Display the calculated result returned by Flask -->
-            <div class="result" id="result">
-                <h2>Total value</h2>
-
-                <!-- Display the rounded result, or 0 if no calculation has been performed -->
-                <h1>{{ result|round(2) if result is not none else 0 }}
-                    {{ selected_coin_label }}
-                </h1>
-                <div class="value-comparison">
-                     <h3>Coin value comparison</h3>
-
-                     <p>
-                        Metal value:
-                        <strong>{{ metallvarde }} kr</strong>
-                     </p>
-
-                     <p>
-                        Collectible value:
-                        <strong>{{ samlarvarde }} kr</strong>
-                     </p>
-
-                     <p>
-                        Historical age premium:
-                        <strong>{{ alderstillagg }} kr</strong>
-                     </p>
-                </div>
-                
-                <!-- Display total pure silver weight in grams -->
-                <div class="silver-summary">
-                    <h3>Total pure silver</h3>
-                    <p class="silver-total">
-                        <strong>{{ "%.3f"|format(silver_result) if silver_result is not none else "0.00" }} g</strong>
-                    </p>
-                </div>
-                <!-- Display silver weight for each entered coin denomination -->
-                {% if silver_per_coin %}
-                    <div class="silver-breakdown">
-                        <h4>Silver weight per coin</h4>
-                        <ul>
-                            {% for coin_name, weight in silver_per_coin.items() %}
-                                <li>
-                                    <span>{{ coin_name }}:</span>
-                                    <strong>{{ "%.3f"|format(weight) }} g</strong>
-                                </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                {% endif %}
-            </div>
         </div>
     </main>
 </body>
