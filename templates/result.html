@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
     <!-- Set character encoding and responsive viewport -->
     <meta charset="UTF-8">
@@ -40,6 +41,21 @@
                 </div>
             </div>
 
+            <div class="result">
+                <h2>Current silver price</h2>
+                <h1>{{ silver_price }} SEK per gram</h1>
+
+                {% if price_time %}
+                <p>Last updated: {{ price_time }}</p>
+                {% else %}
+                <p>Timestamp unavailable (fallback price in use)</p>
+                {% endif %}
+
+                {% if price_stale %}
+                <p>Note: The price data may be outdated.</p>
+                {% endif %}
+            </div>
+
             <!-- Display coin conversion and silver weight side by side -->
             <div class="coin-grid">
                 <div class="coin-card">
@@ -57,16 +73,16 @@
 
                     <!-- Display silver weight for each entered coin denomination -->
                     {% if silver_per_coin %}
-                        <div class="silver-breakdown">
-                            <ul>
-                                {% for coin_name, weight in silver_per_coin.items() %}
-                                    <li>
-                                        <span>{{ coin_name }}:</span>
-                                        <strong>{{ "%.3f"|format(weight) }} g</strong>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
+                    <div class="silver-breakdown">
+                        <ul>
+                            {% for coin_name, weight in silver_per_coin.items() %}
+                            <li>
+                                <span>{{ coin_name }}:</span>
+                                <strong>{{ "%.3f"|format(weight) }} g</strong>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                     {% endif %}
                 </div>
             </div>
@@ -78,4 +94,5 @@
         </div>
     </main>
 </body>
+
 </html>

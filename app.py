@@ -69,6 +69,10 @@ def result_page():
     coins = {}
     error_message = None
 
+    price_time = None
+    price_stale = False
+    price_cached = False
+
     # Get all coin quantities and default missing or empty values to 0
     try:
         #security : Define the allowed form fields to prevent unexpected input from malicious users,
@@ -128,6 +132,16 @@ def result_page():
         # Fetch the current silver price from the external API
         prisdata = hamta_silverpris()
         silverpris = prisdata["pris_per_gram"]
+
+        # Prepare the price timestamp and status for display
+        price_time = prisdata["source_time"]
+        if price_time:
+            
+            # Make the timestamp easier to read (YYYY-MM-DD HH:MM:SS)
+            price_time = price_time.replace("T", " ")[:19]
+        price_stale = prisdata["stale"]
+        price_cached = prisdata["from_cache"]
+
 
         # Calculate metal value, age bonus, and collectible value
         jamforelse = jamfor_myntvarde(coins, silverpris)
@@ -197,7 +211,11 @@ def result_page():
         silver_per_coin=silver_per_coin,
         metallvarde=metallvarde,
         samlarvarde=samlarvarde,
-        alderstillagg=alderstillagg
+        alderstillagg=alderstillagg,
+        silver_price=silverpris,
+        price_time=price_time,
+        price_stale=price_stale,
+        price_cached=price_cached
     )
 
 # Start the Flask development server when running this file directly
