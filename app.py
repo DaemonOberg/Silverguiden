@@ -2,7 +2,7 @@
 from decimal import ROUND_HALF_UP, Decimal
 
 # Import Flask and the required web application tools
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
 
 # Import conversion functions for the 1525 coin system
 from omvandlare_1525 import omvandla_1525_fran_penningar, omvandla_1525_till_penningar
@@ -18,6 +18,9 @@ from Valorer import VALORER_1525, VALORER_1790
 
 # Import coin value comparison function
 from vardejamforelse import jamfor_myntvarde
+
+# Import external silver price API function
+from silverpris_api import hamta_silverpris
 
 # Initialize the Flask application
 app = Flask(__name__)
@@ -121,7 +124,13 @@ def result_page():
 
         # Calculate the total amount of pure silver in grams
         silver_result = berakna_total_silvervikt(coins)
-        jamforelse = jamfor_myntvarde(coins, 16.86)
+
+        # Fetch the current silver price from the external API
+        prisdata = hamta_silverpris()
+        silverpris = prisdata["pris_per_gram"]
+
+        # Calculate metal value, age bonus, and collectible value
+        jamforelse = jamfor_myntvarde(coins, silverpris)
 
         metallvarde = jamforelse["metallvarde"]
         samlarvarde = jamforelse["samlarvarde"]
