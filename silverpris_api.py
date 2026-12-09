@@ -68,17 +68,31 @@ def hamta_silverpris():
         # Return the fresh silver price data
         return prisdata
 
-    # Handle network errors, missing JSON fields, or invalid price values
-    except (requests.RequestException, KeyError, ValueError):
+    #handle connection errors
+    except requests.exceptions.ConnectionError:
+        print("Varning: Kunde inte ansluta till API. Använder fallback eller cache.") 
 
-        # Return the last known cached price if available
-        if _cache["data"] is not None:
-            cached = dict(_cache["data"])
-            cached["from_cache"] = True
-            return cached
+    #handle timeout errors
+    except requests.exceptions.Timeout:
+        print("API-servern svarade inte i tid. Använder fallback eller cache.")
 
-        # Return the fallback price if no cached data exists
-        return {
+    #handle HTTP errors
+    except requests.exceptions.HTTPError as error:
+        print(f"HTTP-fel: {error}") 
+
+    # Handle network errors not already specified, missing JSON fields, or invalid price values
+    except (requests.RequestException, KeyError, ValueError) as error:
+        print(f"API-fel: {error}. Använder fallback eller cache.")
+    
+
+    # Return the last known cached price if available
+    if _cache["data"] is not None:
+        cached = dict(_cache["data"])
+        cached["from_cache"] = True
+        return cached
+
+    # Return the fallback price if no cached data exists
+    return {
             "pris_per_gram": FALLBACK_PRICE,
             "valuta": "SEK",
             "viktenhet": "gram",
