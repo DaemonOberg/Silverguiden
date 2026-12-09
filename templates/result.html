@@ -40,17 +40,22 @@
                     </div>
                 </div>
             </div>
-
+            
+            <!-- Display the current silver price and when it was last updated -->
             <div class="result">
                 <h2>Current silver price</h2>
+
+                <!-- Show the silver price in SEK per gram -->
                 <h1>{{ silver_price }} SEK per gram</h1>
 
+                <!-- Show the price timestamp, or a note if the fallback price is used -->
                 {% if price_time %}
                 <p>Last updated: {{ price_time }}</p>
                 {% else %}
                 <p>Timestamp unavailable (fallback price in use)</p>
                 {% endif %}
 
+                <!-- Warn the user if the price data may be outdated -->
                 {% if price_stale %}
                 <p>Note: The price data may be outdated.</p>
                 {% endif %}

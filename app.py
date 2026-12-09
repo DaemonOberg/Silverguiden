@@ -133,11 +133,11 @@ def result_page():
         prisdata = hamta_silverpris()
         silverpris = prisdata["pris_per_gram"]
 
-        # Prepare the price timestamp and status for display
+        # Prepares the price timestamp and status for display
         price_time = prisdata["source_time"]
         if price_time:
-            
-            # Make the timestamp easier to read (YYYY-MM-DD HH:MM:SS)
+
+            # Makes the timestamp easier to read (YYYY-MM-DD HH:MM:SS)
             price_time = price_time.replace("T", " ")[:19]
         price_stale = prisdata["stale"]
         price_cached = prisdata["from_cache"]
